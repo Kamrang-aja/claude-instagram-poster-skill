@@ -16,7 +16,7 @@ Posting stays manual. This skill never posts automatically.
 ## Install
 
 ```bash
-git clone <repo-ini> ~/.claude/skills/ig-poster
+git clone https://github.com/Kamrang-aja/claude-instagram-poster-skill.git ~/.claude/skills/ig-poster
 ```
 
 Requirements:

@@ -3,31 +3,173 @@
   "out": "out",
   "grid": "grid.png",
   "posts": [
-    {"id": "01-kertas", "type": "kertas", "bg": "primary", "label": "Promo",
-     "kicker": "Usaha Anda", "title": "Belum\npunya", "accent": "website?",
-     "sub": "Kami bantu dari desain sampai online.", "pill": "Mulai *Rp499rb* · bayar sekali", "cta": "DM “WEBSITE” sekarang"},
-    {"id": "02-tebak", "type": "tebak", "bg": "primary", "word": "D_M_IN",
-     "hint": "Alamat usaha Anda di internet. Contohnya namausahaanda.com"},
-    {"id": "03-pilih", "type": "pilih", "bg": "paper", "label": "Kuis",
-     "kicker": "Kuis", "title": "Mitos atau\n*fakta*?", "statement": "“Bikin website harus ngerti coding.”",
-     "options": [{"key": "M", "text": "Mitos"}, {"key": "F", "text": "Fakta"}], "cta": "Jawab di komentar: M atau F"},
-    {"id": "04-quote", "type": "quote", "bg": "dark", "icon": "sad",
-     "lines": [["Website yang buruk", "w"], ["itu seperti", "t"], ["penjual yang", "b"], ["cemberut.", "b"]],
-     "author": "Jakob Nielsen · pakar UX", "sub": "Lambat dan membingungkan bikin calon pelanggan pergi."},
-    {"id": "05-daftar", "type": "daftar", "bg": "paper", "label": "Checklist",
-     "kicker": "Simpan ini", "title": "4 hal wajib di\n*website usaha*",
-     "items": ["Layanan + harga", "Foto hasil kerja asli", "Lokasi + Google Maps", "Tombol WhatsApp"], "cta": "Cek website Anda hari ini"},
-    {"id": "06-harga", "type": "harga", "bg": "dark", "label": "Harga",
-     "kicker": "Bayar sekali", "title": "Paket\n*website*", "sub": "Contoh daftar harga.",
-     "rows": [["Basic", "1 halaman", "Rp499rb"], ["Bisnis", "Paling populer · 5 halaman", "Rp1,5jt"], ["Custom", "Sesuai kebutuhan", "Konsultasi"]],
-     "cta": "Detail di websiteanda.com"},
-    {"id": "07-berita", "type": "berita", "bg": "dark", "masthead": ["Kabar Usaha", "Edisi 2027"],
-     "headline": "Pelanggan\nbertanya ke\n*Google & AI*", "sub": "Pastikan yang mereka temukan adalah usaha Anda."},
-    {"id": "08-carousel", "label": "Tips", "slides": [
-      {"type": "teks", "bg": "primary", "kicker": "Tips", "title": "3 langkah\n*mulai online*", "sub": "Geser untuk melihat."},
-      {"type": "poin", "num": "01", "kicker": "Langkah 1", "title": "Lengkapi\nGoogle Maps", "body": "Foto, jam buka, nomor WhatsApp."},
-      {"type": "poin", "num": "02", "bg": "dark", "kicker": "Langkah 2", "title": "Punya domain\nsendiri", "body": "Mudah diingat dan terlihat serius.", "cta": "Simpan post ini"}
-    ]},
-    {"id": "09-ulang", "type": "ulang", "bg": "paper", "word": "Website", "card": "Usaha Anda layak\npunya *rumah sendiri*."}
+    {
+      "id": "01-kertas",
+      "type": "kertas",
+      "bg": "primary",
+      "label": "Promo",
+      "kicker": "Usaha Anda",
+      "title": "Belum\npunya",
+      "accent": "website?",
+      "sub": "Kami bantu dari desain sampai online.",
+      "pill": "Mulai *Rp499rb* · bayar sekali",
+      "cta": "DM “WEBSITE” sekarang"
+    },
+    {
+      "id": "02-tebak",
+      "type": "tebak",
+      "bg": "primary",
+      "word": "D_M_IN",
+      "hint": "Alamat usaha Anda di internet. Contohnya namausahaanda.com"
+    },
+    {
+      "id": "03-pilih",
+      "type": "pilih",
+      "bg": "paper",
+      "label": "Kuis",
+      "kicker": "Kuis",
+      "title": "Mitos atau\n*fakta*?",
+      "statement": "“Bikin website harus ngerti coding.”",
+      "options": [
+        {
+          "key": "M",
+          "text": "Mitos"
+        },
+        {
+          "key": "F",
+          "text": "Fakta"
+        }
+      ],
+      "cta": "Jawab di komentar: M atau F"
+    },
+    {
+      "id": "04-quote",
+      "type": "quote",
+      "bg": "dark",
+      "icon": "sad",
+      "lines": [
+        [
+          "Website yang buruk",
+          "w"
+        ],
+        [
+          "itu seperti",
+          "t"
+        ],
+        [
+          "penjual yang",
+          "b"
+        ],
+        [
+          "cemberut.",
+          "b"
+        ]
+      ],
+      "author": "Jakob Nielsen · pakar UX",
+      "sub": "Lambat dan membingungkan bikin calon pelanggan pergi."
+    },
+    {
+      "id": "05-daftar",
+      "type": "daftar",
+      "bg": "paper",
+      "label": "Checklist",
+      "kicker": "Simpan ini",
+      "title": "4 hal wajib di\n*website usaha*",
+      "items": [
+        "Layanan + harga",
+        "Foto hasil kerja asli",
+        "Lokasi + Google Maps",
+        "Tombol WhatsApp"
+      ],
+      "cta": "Cek website Anda hari ini"
+    },
+    {
+      "id": "06-harga",
+      "type": "harga",
+      "bg": "dark",
+      "label": "Harga",
+      "kicker": "Bayar sekali",
+      "title": "Paket\n*website*",
+      "sub": "Contoh daftar harga.",
+      "rows": [
+        [
+          "Basic",
+          "1 halaman",
+          "Rp499rb"
+        ],
+        [
+          "Bisnis",
+          "Paling populer · 5 halaman",
+          "Rp1,5jt"
+        ],
+        [
+          "Custom",
+          "Sesuai kebutuhan",
+          "Konsultasi"
+        ]
+      ],
+      "cta": "Detail di websiteanda.com"
+    },
+    {
+      "id": "07-berita",
+      "type": "berita",
+      "bg": "dark",
+      "masthead": [
+        "Kabar Usaha",
+        "Edisi 2027"
+      ],
+      "headline": "Pelanggan\nbertanya ke\n*Google & AI*",
+      "sub": "Pastikan yang mereka temukan adalah usaha Anda."
+    },
+    {
+      "id": "08-carousel",
+      "label": "Tips",
+      "slides": [
+        {
+          "type": "teks",
+          "bg": "primary",
+          "kicker": "Tips",
+          "title": "3 langkah\n*mulai online*",
+          "sub": "Geser untuk melihat."
+        },
+        {
+          "type": "poin",
+          "num": "01",
+          "kicker": "Langkah 1",
+          "title": "Lengkapi\nGoogle Maps",
+          "body": "Foto, jam buka, nomor WhatsApp."
+        },
+        {
+          "type": "poin",
+          "num": "02",
+          "bg": "dark",
+          "kicker": "Langkah 2",
+          "title": "Punya domain\nsendiri",
+          "body": "Mudah diingat dan terlihat serius.",
+          "cta": "Simpan post ini"
+        }
+      ]
+    },
+    {
+      "id": "09-ulang",
+      "type": "ulang",
+      "bg": "paper",
+      "word": "Website",
+      "card": "Usaha Anda layak\npunya *rumah sendiri*."
+    },
+    {
+      "id": "10-foto-berita",
+      "type": "foto-berita",
+      "bg": "dark",
+      "image": "foto-contoh.jpg",
+      "pos": "center 30%",
+      "banner": "Breaking news",
+      "headline": "Cloud down,\n*287 penerbangan* batal",
+      "sub": "Gangguan Microsoft Azure melumpuhkan check-in maskapai IndiGo. Pelajaran untuk usaha: jangan bergantung pada satu sistem.",
+      "sources": [
+        "Skift & The Week, 14 Des 2026"
+      ],
+      "credit": "Foto: Valentin Lacoste / Unsplash"
+    }
   ]
 }

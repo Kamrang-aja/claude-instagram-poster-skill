@@ -243,10 +243,13 @@ def t_berita(p, t, rnd):
     lines = "".join(f'<i style="display:block;height:12px;width:{rnd.randint(70, 100)}%;background:#D4D4D0;border-radius:3px;margin-top:16px"></i>' for _ in range(7))
     pic = f'<div style="display:grid;grid-template-columns:1.1fr 1fr;gap:32px;margin-top:34px"><img src="{img(p["image"])}" style="width:100%;height:260px;object-fit:cover;object-position:top;border-radius:6px"><div>{lines}</div></div>' if p.get("image") else ""
     l, r = p.get("masthead", ["Kabar Usaha", ""])
+    src = ""
+    if p.get("sources"):  # tampilkan sumber berita supaya bisa dicek pembaca
+        src = f'<div class="mono" style="font-size:17px;letter-spacing:.06em;text-transform:none;font-weight:500;color:#71717A;border-top:1px solid #D4D4D0;margin-top:26px;padding-top:14px">Sumber: {esc(" · ".join(p["sources"]))}</div>'
     return f'''<div style="left:110px;top:285px;width:860px;background:{C["paper"]};transform:rotate(3deg);z-index:5;box-shadow:0 40px 90px rgba(0,0,0,.55);padding:56px 60px 60px">
 <div class="mono" style="display:flex;justify-content:space-between;font-size:18px;color:#71717A;border-bottom:4px double {C["ink"]};padding-bottom:14px"><span>{esc(l)}</span><span>{esc(r)}</span></div>
 <div class="cond fit" style="width:100%;font-size:{fit(head, 740, 128)}px;color:{C["ink"]};margin-top:30px">{paper.md(head)}</div>{pic}
-<div style="font-size:28px;line-height:1.4;color:#3F3F46;margin-top:28px">{esc(p.get("sub", ""))}</div></div>
+<div style="font-size:28px;line-height:1.4;color:#3F3F46;margin-top:28px">{esc(p.get("sub", ""))}</div>{src}</div>
 <div class="cond" style="left:40px;top:115px;background:{C["primary"] if t.bg != "primary" else C["ink"]};color:#fff;font-size:76px;padding:14px 34px 10px;transform:rotate(-6deg);z-index:9;box-shadow:0 18px 40px rgba(0,0,0,.35)">{esc(p.get("banner", "Breaking news"))}</div>'''
 
 
@@ -381,11 +384,34 @@ def t_teks(p, t, rnd):
 <div class="sub" style="color:{t.mut};margin-top:28px;max-width:860px">{esc(p.get("sub", ""))}</div>{mock}{cta(t, p.get("cta"), "48px")}</div>'''
 
 
+def t_fotoberita(p, t, rnd):
+    """Poster berita berfoto: foto penuh di atas, label miring, judul di pita warna, ringkasan + sumber."""
+    head = p["headline"]
+    base = C["dark"] if t.bg == "dark" else (C["primary_dark"] if t.bg == "primary" else C["paper"])
+    band_bg, band_fg = (C["ink"], "#fff") if t.bg == "primary" else (C["primary"], "#fff")
+    band_md = T("dark" if t.bg == "primary" else "primary").md(head)
+    sub_fg = t.mut if t.bg != "paper" else "#3F3F46"
+    credit = f'<div class="mono" style="right:28px;top:520px;font-size:14px;letter-spacing:.08em;text-transform:none;font-weight:500;color:rgba(255,255,255,.7);writing-mode:vertical-rl;z-index:4">{esc(p["credit"])}</div>' if p.get("credit") else ""
+    src = f'<div class="mono" style="font-size:18px;letter-spacing:.06em;text-transform:none;font-weight:500;color:{sub_fg};margin-top:22px;opacity:.85">Sumber: {esc(" · ".join(p["sources"]))}</div>' if p.get("sources") else ""
+    bh = p.get("photo_height", 900)
+    return f"""<div style="inset:0;background:{base};z-index:0"></div><div style="left:0;right:0;top:0;height:{bh}px;z-index:1">
+<img src="{img(p["image"])}" style="width:100%;height:100%;object-fit:cover;object-position:{p.get("pos", "center")}">
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 45%,{base} 100%)"></div>
+<div style="position:absolute;inset:0;background:{C["primary"]};mix-blend-mode:color;opacity:.18"></div></div>
+<div style="right:-90px;top:330px;width:420px;height:54px;background:{C["primary"]};transform:rotate(-24deg);z-index:2;opacity:.9"></div>
+<div style="right:-40px;top:420px;width:260px;height:14px;background:{C["glow"]};transform:rotate(-24deg);z-index:2;opacity:.8"></div>
+{credit}
+<div class="c" style="top:auto;bottom:118px;z-index:6">
+<div class="cond" style="align-self:flex-start;background:#fff;color:{C["primary"]};font-size:{p.get("banner_size", 64)}px;padding:12px 30px 6px;transform:skewX(-10deg) rotate(-3deg);box-shadow:0 18px 40px rgba(0,0,0,.35)">{esc(p.get("banner", "Breaking news"))}</div>
+<div class="cond fit" style="width:calc(100% + 80px);margin-left:-80px;margin-top:26px;background:{band_bg};color:{band_fg};font-size:{fit(head, 880, 104)}px;line-height:1;padding:26px 40px 18px 80px;box-shadow:0 20px 50px rgba(0,0,0,.35)">{band_md}</div>
+<div style="font-size:30px;line-height:1.42;color:{sub_fg};margin-top:30px">{esc(p.get("sub", ""))}</div>{src}</div>"""
+
+
 FITJS = """<script>document.fonts.ready.then(()=>document.querySelectorAll('.fit').forEach(e=>{let s=parseFloat(getComputedStyle(e).fontSize);e.style.whiteSpace='nowrap';while(e.scrollWidth>e.clientWidth+1&&s>24){s-=2;e.style.fontSize=s+'px'}}))</script>"""  # perkecil judul yang masih kepanjangan setelah font dimuat
 
-TEMPLATES = {"ulang": t_ulang, "kertas": t_kertas, "berita": t_berita, "quote": t_quote, "spotlight": t_spotlight,
+TEMPLATES = {"foto-berita": t_fotoberita, "ulang": t_ulang, "kertas": t_kertas, "berita": t_berita, "quote": t_quote, "spotlight": t_spotlight,
              "tebak": t_tebak, "pilih": t_pilih, "daftar": t_daftar, "harga": t_harga, "poin": t_poin, "teks": t_teks}
-DEFAULT_BG = {"ulang": "paper", "kertas": "primary", "berita": "dark", "quote": "dark", "spotlight": "paper", "tebak": "primary",
+DEFAULT_BG = {"foto-berita": "dark", "ulang": "paper", "kertas": "primary", "berita": "dark", "quote": "dark", "spotlight": "paper", "tebak": "primary",
               "pilih": "paper", "daftar": "paper", "harga": "dark", "poin": "paper", "teks": "dark"}
 
 

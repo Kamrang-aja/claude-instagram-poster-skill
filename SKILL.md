@@ -9,6 +9,12 @@ Workflow for one person who posts manually. Claude prepares the calendar, captio
 
 Write in the language of the business's audience. For Indonesian businesses, use Indonesian and the form of address the business already uses ("Anda" or "Kak").
 
+When the owner asks how to use the skill, point them to `PANDUAN.md` (recipes per post type, in Indonesian).
+
+## News from a link (`foto-berita`)
+
+Read the article, note every number, its date and the original data source. Use only numbers the source states; tell the user about any claim you could not confirm. Find a free-license photo (Unsplash/Pexels, not Unsplash+), never the article's own photo; download it only if the user asked for a photo or approves. Fill `sources` and `credit`, link the article and credit the photographer in the caption, and tie the summary to the business without inventing claims.
+
 ## 1. Brand profile (once per business)
 
 Look for `brand.json` in the project's visual folder. If it is missing, ask for these or pull them from the business's website:
@@ -36,7 +42,7 @@ Before writing the calendar, do 2–4 WebSearches (the current year + industry +
 
 Write `feed-<bulan>.json` next to `brand.json` (complete example covering every template: `assets/example/feed.json`, result: `assets/example/grid.png`). Each post has an `id`, a `type` (template), and fields; a carousel uses `slides: [...]`. The full field list and when to use each template are in `references/templates.md`.
 
-Short version: `ulang` (repeated word + mockup), `kertas` (torn paper + tape), `berita` (newspaper + BREAKING NEWS banner), `quote` (highlighted quote), `spotlight` (client/portfolio + pill cards), `tebak` (guess the word), `pilih` (A/B/C, myth/fact, quiz), `daftar` (one-image checklist), `harga` (price list), `poin` (carousel slide), `teks` (big statement), `file` (an existing image), `keep` (leave the folder as it is).
+Short version: `foto-berita` (big photo + banner + headline band, for news), `ulang` (repeated word + mockup), `kertas` (torn paper + tape), `berita` (newspaper + BREAKING NEWS banner), `quote` (highlighted quote), `spotlight` (client/portfolio + pill cards), `tebak` (guess the word), `pilih` (A/B/C, myth/fact, quiz), `daftar` (one-image checklist), `harga` (price list), `poin` (carousel slide), `teks` (big statement), `file` (an existing image), `keep` (leave the folder as it is).
 
 Render:
 ```

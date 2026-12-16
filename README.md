@@ -4,12 +4,15 @@ A [Claude Code](https://claude.com/claude-code) skill for planning and producing
 
 ![Contoh gaya](assets/contoh-gaya.png)
 
+**Panduan lengkap (Bahasa Indonesia): [PANDUAN.md](PANDUAN.md)**: what to ask for each kind of post (news, quizzes, promos, portfolio, checklists, calendars), how to edit `feed.json`, content rules, and troubleshooting.
+
 ## What it does
 
 1. **Brand profile**: asks for, or reads from the website, the colors, logo, fonts, products and target customers, and saves them to `brand.json`.
 2. **Topic research**: searches for current topics and trends relevant to the business.
 3. **Monthly calendar**: posting schedule and upload times, captions with a hook, and Threads posts. Mostly single images, at most 1 carousel a week, and 1 interactive post a week (guess-the-word, quiz, myth or fact).
-4. **Visuals**: renders `feed.json` into 1080×1350 PNGs, plus a profile-grid preview.
+4. **News posters**: reads a news link, checks every number against the source, finds a free-license photo, and shows the source on the poster.
+5. **Visuals**: renders `feed.json` into 1080×1350 PNGs, plus a profile-grid preview.
 
 Posting stays manual. This skill never posts automatically.
 
@@ -51,7 +54,7 @@ cd assets/example && python ../../scripts/render.py brand.json feed.json
 
 ## Templates
 
-`ulang` · `kertas` · `berita` · `quote` · `spotlight` · `tebak` · `pilih` · `daftar` · `harga` · `poin` · `teks` · `file` · `keep`
+`foto-berita` · `ulang` · `kertas` · `berita` · `quote` · `spotlight` · `tebak` · `pilih` · `daftar` · `harga` · `poin` · `teks` · `file` · `keep`
 
 Fields and when to use each template: [`references/templates.md`](references/templates.md). Content strategy: [`references/strategi.md`](references/strategi.md).
 
@@ -59,8 +62,11 @@ Fields and when to use each template: [`references/templates.md`](references/tem
 
 ```
 SKILL.md              instructions for Claude
+PANDUAN.md            usage guide for the owner (Indonesian)
 scripts/render.py     renderer (feed.json → PNG + grid)
 references/           templates & content strategy
 assets/contoh-gaya.png
-assets/example/       brand.json, feed.json, logo.svg, grid.png (example covering every template)
+assets/example/       brand.json, feed.json, logo.svg, foto-contoh.jpg, grid.png (example covering every template)
 ```
+
+Example photo `foto-contoh.jpg`: Valentin Lacoste on [Unsplash](https://unsplash.com/photos/busy-airport-terminal-with-people-and-departure-boards-j-8hid1nHcM) (Unsplash License).

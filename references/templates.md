@@ -14,7 +14,8 @@ A carousel replaces `type` and the fields with `"slides": [ {type…}, {type…}
 |---|---|---|
 | `ulang` | Opening a new month, a strong statement, a campaign | `word` (repeated, short), `repeat` (5), `mockup` {img, mobile, url} **or** `card` (text in a white card), `sticker` {top, big, bottom} |
 | `kertas` | Hard sell, CTA, a provocative question | `kicker`, `title`, `accent` (big primary-colored line), `sub`, `pill` (`*x*` = glow), `cta` (below the paper) |
-| `berita` | Trends and news ("pelanggan kini…"), facts | `banner` ("Breaking news"), `masthead` [left, right], `headline`, `image`, `sub` |
+| `berita` | Trends and real news, facts | `banner` ("Breaking news"), `masthead` [left, right], `headline`, `image`, `sub`, `sources` (list, e.g. ["bisnis.com, 17 Jun 2026"]). For real news, **check every number in at least one credible source**, always fill in `sources`, and put the full links in the caption |
+| `foto-berita` | News with a large photo (the main news style) | `image` (a relevant photo, at least 1600 px), `pos` (object-position, e.g. "center 30%"), `banner` ("Breaking news"/"Waspada"), `headline`, `sub`, `sources`, `credit` (photographer's name), `photo_height` (900), `banner_size` (64). Only use photos with a free license (Unsplash/Pexels) or the user's own; never photos from news articles. Ask before downloading |
 | `quote` | An expert's or client's quote (real attribution only) | `lines` [[text, "w"/"b"/"t"]] (w = white block, b = primary block, t = small text), `author`, `sub`, `icon` ("sad") |
 | `spotlight` | Portfolio, client, template, product | `title`, `subtitle`, `mockup` {img, mobile, url, pos}, `pills` (max 3) |
 | `tebak` | Interactive: guess the word | `word` with `_` for blank letters (e.g. `D_M_IN`), `title` ("Ayo\ntebak!"), `hint_label`, `hint`, `cta` |

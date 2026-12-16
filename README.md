@@ -1,0 +1,66 @@
+# ig-poster
+
+A [Claude Code](https://claude.com/claude-code) skill for planning and producing Instagram (and Threads) posts in a bold, clean **editorial poster** style that follows each business's own colors, logo and fonts. You can use it for any business.
+
+![Contoh gaya](assets/contoh-gaya.png)
+
+## What it does
+
+1. **Brand profile**: asks for, or reads from the website, the colors, logo, fonts, products and target customers, and saves them to `brand.json`.
+2. **Topic research**: searches for current topics and trends relevant to the business.
+3. **Monthly calendar**: posting schedule and upload times, captions with a hook, and Threads posts. Mostly single images, at most 1 carousel a week, and 1 interactive post a week (guess-the-word, quiz, myth or fact).
+4. **Visuals**: renders `feed.json` into 1080×1350 PNGs, plus a profile-grid preview.
+
+Posting stays manual. This skill never posts automatically.
+
+## Install
+
+```bash
+git clone <repo-ini> ~/.claude/skills/ig-poster
+```
+
+Requirements:
+- Python 3.9+
+- Microsoft Edge or Google Chrome (used headless for screenshots)
+- An internet connection, to load Google Fonts
+
+No other Python packages are needed.
+
+## Usage
+
+In Claude Code, just ask, for example: *"buatkan postingan IG bulan depan untuk usaha kopi saya"*. Claude will follow `SKILL.md`.
+
+To render manually:
+
+```bash
+python scripts/render.py path/brand.json path/feed.json [--only PREFIX-ID]
+```
+
+Output:
+- `<out>/<id>/01.png` (02.png and so on for carousels)
+- `grid.png`: profile preview, newest post first
+- `grid-semua.png`: every image
+
+Try the example:
+
+```bash
+cd assets/example && python ../../scripts/render.py brand.json feed.json
+```
+
+![Contoh output](assets/example/grid.png)
+
+## Templates
+
+`ulang` · `kertas` · `berita` · `quote` · `spotlight` · `tebak` · `pilih` · `daftar` · `harga` · `poin` · `teks` · `file` · `keep`
+
+Fields and when to use each template: [`references/templates.md`](references/templates.md). Content strategy: [`references/strategi.md`](references/strategi.md).
+
+## Structure
+
+```
+SKILL.md              instructions for Claude
+scripts/render.py     renderer (feed.json → PNG + grid)
+references/           templates & content strategy
+assets/contoh-gaya.png
+assets/example/       brand.json, feed.json, logo.svg, grid.png (example covering every template)
+```

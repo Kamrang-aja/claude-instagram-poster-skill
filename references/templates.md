@@ -1,0 +1,33 @@
+# Template visual
+
+All are 1080×1350. Common fields for every post:
+- `id`: the output folder name; use the date, e.g. `01-15-tebak-domain`
+- `type`: the template name
+- `bg`: `paper` | `primary` | `dark`; each template has a sensible default
+- `label`: small top-right text
+
+Text: `*word*` = accent, `\n` = line break. Optional fields can be left out.
+
+A carousel replaces `type` and the fields with `"slides": [ {type…}, {type…} ]`. The first slide automatically gets the label "Geser →", and the footer shows `01/05`.
+
+| type | Use it for | Fields |
+|---|---|---|
+| `ulang` | Opening a new month, a strong statement, a campaign | `word` (repeated, short), `repeat` (5), `mockup` {img, mobile, url} **or** `card` (text in a white card), `sticker` {top, big, bottom} |
+| `kertas` | Hard sell, CTA, a provocative question | `kicker`, `title`, `accent` (big primary-colored line), `sub`, `pill` (`*x*` = glow), `cta` (below the paper) |
+| `berita` | Trends and news ("pelanggan kini…"), facts | `banner` ("Breaking news"), `masthead` [left, right], `headline`, `image`, `sub` |
+| `quote` | An expert's or client's quote (real attribution only) | `lines` [[text, "w"/"b"/"t"]] (w = white block, b = primary block, t = small text), `author`, `sub`, `icon` ("sad") |
+| `spotlight` | Portfolio, client, template, product | `title`, `subtitle`, `mockup` {img, mobile, url, pos}, `pills` (max 3) |
+| `tebak` | Interactive: guess the word | `word` with `_` for blank letters (e.g. `D_M_IN`), `title` ("Ayo\ntebak!"), `hint_label`, `hint`, `cta` |
+| `pilih` | Interactive: A vs B, myth/fact, A/B/C quiz | `kicker`, `title`, `statement` (optional), `options` [{key, label, text}], `cta`. Two options = side-by-side cards; 3+ = stacked list, all white so the answer is not given away |
+| `daftar` | One-image checklist/tips (replaces a carousel) | `kicker`, `title`, `items` (3–6, short), `item_size` (40), `cta` |
+| `harga` | Packages/prices | `kicker`, `title`, `sub`, `rows` [[name, description, price]], `highlight` (index of the featured row, default 1), `note`, `cta` |
+| `poin` | Carousel content slide | `num` (big outline number), `kicker`, `title`, `body`, `cta` |
+| `teks` | Carousel cover/closing slide, greetings, announcements | `kicker`, `title`, `size` (160), `sub`, `mockup` {img, url}, `cta` |
+| `file` | An image that already exists (e.g. a special holiday design) | `file`: path relative to the feed |
+| `keep` | A post already rendered/posted, so its folder is not touched | `keep: true` |
+
+Visual tips:
+- Headline 2–3 lines, ≤ 16 characters per line. The font shrinks automatically if a line is too long, but short lines look stronger.
+- One accent per headline. Too many accents make the post look noisy.
+- Mockup: a 1440×900 screenshot (desktop) and a 390×820 screenshot (mobile). For an image with a frame/background, crop it first with PIL.
+- Profile grid: alternate `paper` → `primary` → `dark`. A carousel cover must be strong enough to stand alone in the grid.

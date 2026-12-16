@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+assets/example/out/
+assets/example/grid-semua.png

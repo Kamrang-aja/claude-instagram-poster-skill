@@ -170,6 +170,79 @@
         "Skift & The Week, 14 Des 2026"
       ],
       "credit": "Foto: Valentin Lacoste / Unsplash"
+    },
+    {
+      "id": "11-vintage",
+      "type": "vintage",
+      "image": "foto-pria.jpg",
+      "pos": "center 30%",
+      "tags": [
+        "Cerita",
+        "Usaha",
+        "Lokal"
+      ],
+      "estd": "Sejak\n2019",
+      "eyebrow": "Kisah pelanggan",
+      "title": "Pak Budi",
+      "sub": "Usaha kecil, *pelanggan setia*",
+      "quote": "Dulu pesanan cuma dari mulut ke mulut. Sekarang orang datang dari Google.",
+      "foot_left": "Satu website,\nsatu cerita.",
+      "foot_right": "Ceritakan usaha Anda\ndi kolom komentar"
+    },
+    {
+      "id": "12-agency",
+      "type": "agency",
+      "image": "foto-wanita.jpg",
+      "pos": "62% center",
+      "pre": "Kami bantu",
+      "title": "Usaha *Anda*",
+      "outline": "Tampil",
+      "post": "online",
+      "list_label": "Layanan kami",
+      "items": [
+        "Website usaha",
+        "Toko online",
+        "Google Maps & SEO",
+        "Desain konten"
+      ],
+      "cta": "Konsultasi gratis",
+      "contact": "WA 0812-0000-0000"
+    },
+    {
+      "id": "13-pop",
+      "type": "pop",
+      "image": "foto-wanita.jpg",
+      "pos": "60% 30%",
+      "top": "Mulai online",
+      "word": "Mulai *hari ini*",
+      "bottom": "Usaha Anda",
+      "vertical": "Website · Toko · Brand",
+      "sub": "Pelanggan sudah mencari di HP. Pastikan mereka menemukan Anda."
+    },
+    {
+      "id": "14-split",
+      "type": "split",
+      "image": "foto-pria.jpg",
+      "pos": "58% center",
+      "script": "saatnya",
+      "title": "Go\nonline",
+      "sub": "Website profesional untuk usaha kecil, selesai dalam hitungan minggu.",
+      "cta": "Pesan sekarang",
+      "info": [
+        "websiteanda.com",
+        "Jl. Contoh No. 1, Kota Anda"
+      ]
+    },
+    {
+      "id": "15-promo",
+      "type": "promo",
+      "image": "foto-hp.jpg",
+      "pos": "center 40%",
+      "kicker": "Promo akhir tahun",
+      "title": "Website baru,\n*harga hemat*",
+      "badge": "Diskon\n20%",
+      "sub": "Berlaku sampai 31 Desember untuk pemesanan baru.",
+      "cta": "DM “PROMO”"
     }
   ]
 }

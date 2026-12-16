@@ -42,7 +42,9 @@ Before writing the calendar, do 2–4 WebSearches (the current year + industry +
 
 Write `feed-<bulan>.json` next to `brand.json` (complete example covering every template: `assets/example/feed.json`, result: `assets/example/grid.png`). Each post has an `id`, a `type` (template), and fields; a carousel uses `slides: [...]`. The full field list and when to use each template are in `references/templates.md`.
 
-Short version: `foto-berita` (big photo + banner + headline band, for news), `ulang` (repeated word + mockup), `kertas` (torn paper + tape), `berita` (newspaper + BREAKING NEWS banner), `quote` (highlighted quote), `spotlight` (client/portfolio + pill cards), `tebak` (guess the word), `pilih` (A/B/C, myth/fact, quiz), `daftar` (one-image checklist), `harga` (price list), `poin` (carousel slide), `teks` (big statement), `file` (an existing image), `keep` (leave the folder as it is).
+Short version: `foto-berita` (big photo + banner + headline band, for news), `vintage` (sepia photo + editorial labels + ornament band), `agency` (person on the right + mixed-weight title + services card), `pop` (duotone photo + outline text + shapes), `split` (color panel + slanted photo), `promo` (waves + confetti + product photo + discount sticker), `ulang` (repeated word + mockup), `kertas` (torn paper + tape), `berita` (newspaper + BREAKING NEWS banner), `quote` (highlighted quote), `spotlight` (client/portfolio + pill cards), `tebak` (guess the word), `pilih` (A/B/C, myth/fact, quiz), `daftar` (one-image checklist), `harga` (price list), `poin` (carousel slide), `teks` (big statement), `file` (an existing image), `keep` (leave the folder as it is).
+
+**Avoid a monotonous feed:** follow `references/gaya-visual.md`. Never use the same template twice in a row; alternate typographic posters and photo posters. Photos must be the owner's own or free-license (Unsplash/Pexels, not Unsplash+); ask before downloading unless the user asked for photos. Reference images (Pinterest etc.) are for layout only: never copy their colors, logos or photos.
 
 Render:
 ```

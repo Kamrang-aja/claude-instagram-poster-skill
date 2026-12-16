@@ -134,6 +134,22 @@ Template: **`ulang`** (kata besar diulang dengan mockup) atau **`teks`** (satu k
 
 Kalau Anda sudah punya gambar dari Canva atau desainer, masukkan dengan `"type": "file"` supaya tetap muncul di pratinjau grid. Untuk post yang sudah selesai dan tidak boleh dirender ulang, pakai `"keep": true`.
 
+### I. Poster bergaya foto (supaya feed tidak monoton)
+
+Ada 5 gaya foto. Sebut nama gayanya, atau ceritakan suasananya dan biarkan Claude memilih:
+
+| Gaya | Contoh permintaan | Foto yang cocok |
+|---|---|---|
+| `vintage` | "buatkan post cerita pelanggan gaya vintage, foto Pak Budi di toko" | Orang atau tempat usaha, suasana hangat |
+| `agency` | "buatkan post penawaran jasa dengan foto saya, sebutkan 4 layanan" | Foto diri/tim, orangnya di sisi kanan |
+| `pop` | "buatkan post kampanye yang berani dan ramai: Mulai hari ini" | Orang dengan pose jelas |
+| `split` | "buatkan iklan sederhana: Go online, tombol Pesan sekarang" | Orang atau produk, latar tidak ramai |
+| `promo` | "buatkan post diskon 20% akhir tahun dengan foto produk" | Produk/makanan, terang dan jelas |
+
+Foto terbaik adalah foto milik Anda sendiri. Kirim lokasi filenya, misalnya `marketing/assets/foto-saya.jpg`. Kalau belum punya, Claude bisa mencarikan foto bebas lisensi dan akan bertanya dulu sebelum mengunduh.
+
+Mau gaya baru dari Pinterest atau akun lain? Kirim gambarnya dan minta *"tambahkan gaya ini ke skill"*. Claude hanya meniru susunannya, tidak menyalin warna, logo, atau fotonya. Panduan memilih gaya ada di [`references/gaya-visual.md`](references/gaya-visual.md).
+
 ---
 
 ## 3. Cara menulis permintaan yang bagus

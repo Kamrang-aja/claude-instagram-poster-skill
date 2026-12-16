@@ -54,7 +54,7 @@ cd assets/example && python ../../scripts/render.py brand.json feed.json
 
 ## Templates
 
-`foto-berita` · `ulang` · `kertas` · `berita` · `quote` · `spotlight` · `tebak` · `pilih` · `daftar` · `harga` · `poin` · `teks` · `file` · `keep`
+`foto-berita` · `vintage` · `agency` · `pop` · `split` · `promo` · `ulang` · `kertas` · `berita` · `quote` · `spotlight` · `tebak` · `pilih` · `daftar` · `harga` · `poin` · `teks` · `file` · `keep`
 
 Fields and when to use each template: [`references/templates.md`](references/templates.md). Content strategy: [`references/strategi.md`](references/strategi.md).
 
@@ -66,7 +66,12 @@ PANDUAN.md            usage guide for the owner (Indonesian)
 scripts/render.py     renderer (feed.json → PNG + grid)
 references/           templates & content strategy
 assets/contoh-gaya.png
-assets/example/       brand.json, feed.json, logo.svg, foto-contoh.jpg, grid.png (example covering every template)
+assets/example/       brand.json, feed.json, logo.svg, foto-*.jpg, grid.png (example covering every template)
 ```
 
-Example photo `foto-contoh.jpg`: Valentin Lacoste on [Unsplash](https://unsplash.com/photos/busy-airport-terminal-with-people-and-departure-boards-j-8hid1nHcM) (Unsplash License).
+Example photos (Unsplash License):
+- `foto-contoh.jpg`: Valentin Lacoste, [Unsplash](https://unsplash.com/photos/busy-airport-terminal-with-people-and-departure-boards-j-8hid1nHcM)
+- `foto-pria.jpg`, `foto-wanita.jpg`: Vitaly Gariev, [Unsplash](https://unsplash.com/photos/flsmsEmZ044) and [Unsplash](https://unsplash.com/photos/qAuSGkePHV0)
+- `foto-hp.jpg`: Swello, [Unsplash](https://unsplash.com/photos/hand-holding-phone-with-social-media-apps-on-screen-Ida7lqixzY4)
+
+Style guide (which style to use when, and how to keep the feed varied): [`references/gaya-visual.md`](references/gaya-visual.md).

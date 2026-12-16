@@ -407,11 +407,142 @@ def t_fotoberita(p, t, rnd):
 <div style="font-size:30px;line-height:1.42;color:{sub_fg};margin-top:30px">{esc(p.get("sub", ""))}</div>{src}</div>"""
 
 
+
+# ---------- gaya foto (dari referensi poster: vintage, agency, pop, split, promo) ----------
+GRAIN = "url(data:image/svg+xml;base64," + base64.b64encode(b"<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(#n)' opacity='.18'/></svg>").decode() + ")"
+
+
+def photo(p, style="", mode="bw"):
+    """Foto dengan perlakuan: bw (hitam putih), sepia (vintage), duo (duotone warna brand), none."""
+    f = {"bw": "grayscale(1) contrast(1.12)", "sepia": "grayscale(1) sepia(.35) contrast(1.15) brightness(.98)",
+         "duo": "grayscale(1) contrast(1.3) brightness(1.05)", "none": "none"}[mode]
+    blend = ";mix-blend-mode:multiply" if mode == "duo" else ""
+    im = f'<img src="{img(p["image"])}" style="width:100%;height:100%;object-fit:cover;object-position:{p.get("pos", "center")};filter:{f}{blend}">'
+    if mode == "duo":  # terang -> glow, gelap -> ink: kontras dengan latar primary
+        im = f'<div style="position:absolute;inset:0;background:{C["glow"]}">{im}<div style="position:absolute;inset:0;background:{C["ink"]};mix-blend-mode:lighten;opacity:.6"></div></div>'
+    return f'<div style="{style};overflow:hidden">{im}</div>'
+
+
+def t_vintage(p, t, rnd):
+    """Editorial vintage: label kecil, judul besar berwarna, pita ornamen, foto sepia, kutipan samping."""
+    pc, ink = C["primary"], C["ink"]
+    br = "<br>"
+    tags = f'<div class="mono" style="left:80px;top:160px;font-size:17px;color:#57534E;z-index:6">{esc(" / ".join(p.get("tags", [])))}</div>' if p.get("tags") else ""
+    estd = f'<div class="mono" style="right:80px;top:150px;font-size:17px;line-height:1.3;text-align:right;color:#57534E;z-index:6">{esc(p["estd"]).replace(chr(10), br)}</div>' if p.get("estd") else ""
+    title = p["title"]
+    top = p.get("band_top", 560)
+    band = f"repeating-linear-gradient(45deg,{pc} 0 7px,transparent 7px 14px),repeating-linear-gradient(-45deg,{pc} 0 7px,transparent 7px 14px)"
+    quote = ""
+    if p.get("quote"):
+        quote = f'<div style="right:70px;top:{top + 100}px;width:270px;font-size:25px;line-height:1.35;font-style:italic;color:#fff;border-left:4px solid {C["glow"]};padding-left:18px;z-index:7;text-shadow:0 2px 12px rgba(0,0,0,.6)">{esc(p["quote"])}</div>'
+    feet = ""
+    for side, x in (("left", p.get("foot_left")), ("right", p.get("foot_right"))):
+        if x:
+            align = "text-align:right;" if side == "right" else ""
+            feet += f'<div class="mono" style="{side}:80px;bottom:120px;width:400px;font-size:19px;line-height:1.4;color:#fff;{align}z-index:7">{esc(x).replace(chr(10), br)}</div>'
+    paper = T("paper")
+    return f"""<div style="inset:0;background-image:{GRAIN};z-index:30;pointer-events:none;mix-blend-mode:multiply"></div>
+{tags}{estd}
+<div style="left:80px;right:80px;top:205px;text-align:center;z-index:6">
+<div class="mono" style="font-size:22px;letter-spacing:.4em;color:{ink}">{esc(p.get("eyebrow", ""))}</div>
+<div class="cond fit" style="width:100%;font-size:{fit(title, 920, 230, .5)}px;color:{pc};margin-top:12px">{esc(title)}</div>
+<div class="head" style="margin-top:14px;font-size:30px;letter-spacing:.02em;text-transform:uppercase;color:{ink}">{paper.md(p.get("sub", ""))}</div></div>
+<div style="left:0;right:0;top:{top}px;height:34px;border-top:3px solid {ink};border-bottom:3px solid {ink};background:{band};opacity:.9;z-index:6"></div>
+{photo(p, f"left:0;right:0;top:{top + 34}px;bottom:0;z-index:2", "sepia")}
+<div style="left:0;right:0;bottom:0;height:420px;background:linear-gradient(transparent,rgba(0,0,0,.82));z-index:3"></div>
+{quote}{feet}"""
+
+
+def t_agency(p, t, rnd):
+    """Agensi/jasa: orang di kanan (hitam putih + tint), judul campuran (isi, outline, tipis), kartu layanan, tombol kontak."""
+    g = C["glow"]
+    items = "".join(f'<div style="display:flex;gap:16px;align-items:center;font-size:28px;line-height:1.3;padding:7px 0"><i style="width:12px;height:12px;background:{g};transform:rotate(45deg);flex:none"></i>{esc(x)}</div>' for x in p.get("items", []))
+    card = ""
+    if items:
+        card = (f'<div style="margin-top:44px;width:560px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);border-radius:22px;padding:26px 32px">'
+                f'<div class="head" style="display:inline-block;font-size:26px;background:{g};color:{C["ink"]};padding:8px 18px;border-radius:10px;margin-bottom:12px">{esc(p.get("list_label", "Layanan kami"))}</div>{items}</div>')
+    contact = f'<div class="mono" style="margin-top:22px;font-size:22px;color:{t.mut};text-transform:none;letter-spacing:.06em">{esc(p["contact"])}</div>' if p.get("contact") else ""
+    outline = f'<div class="cond" style="font-size:{fit(p["outline"], 620, 130)}px;color:transparent;-webkit-text-stroke:3px #fff">{esc(p["outline"])}</div>' if p.get("outline") else ""
+    return f"""<div style="right:-140px;top:120px;width:760px;height:760px;border-radius:50%;background:radial-gradient({C["primary"]},transparent 68%);opacity:.75;z-index:1"></div>
+{photo(p, "left:400px;right:0;top:0;bottom:0;z-index:2;-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%)", "bw")}
+<div style="left:400px;right:0;top:0;bottom:0;background:{C["primary"]};mix-blend-mode:color;opacity:.35;z-index:3"></div>
+<div style="left:0;right:0;bottom:0;height:260px;background:linear-gradient(transparent,{C["dark"]});z-index:4"></div>
+<div class="c" style="right:440px;top:290px">
+<div class="head" style="font-size:46px;font-weight:500">{t.md(p.get("pre", ""))}</div>
+<div class="cond fit" style="width:640px;font-size:{fit(p["title"], 620, 150)}px;margin-top:8px">{t.md(p["title"])}</div>{outline}
+<div class="head" style="font-size:64px;font-weight:400;font-style:italic;letter-spacing:-.02em">{esc(p.get("post", ""))}</div>
+{card}{cta(t, p.get("cta"), "40px")}{contact}</div>"""
+
+
+def t_pop(p, t, rnd):
+    """Pop berani: foto duotone, lingkaran, teks outline berulang, setengah lingkaran, garis arsir, teks vertikal."""
+    word, top, bottom = p["word"], p.get("top", ""), p.get("bottom", "")
+    outl = "".join(f'<div class="cond" style="font-size:{fit(top, 900, 120)}px;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.7);text-align:center">{esc(top)}</div>' for _ in range(2)) if top else ""
+    semis = "".join('<i style="display:block;width:46px;height:92px;border:4px solid #fff;border-left:none;border-radius:0 92px 92px 0;margin-right:10px"></i>' for _ in range(3))
+    hatch = "".join('<i style="display:block;width:70px;height:4px;background:#fff;transform:rotate(-55deg);margin:10px 0"></i>' for _ in range(4))
+    vert = f'<div class="cond" style="right:40px;top:420px;font-size:64px;writing-mode:vertical-rl;color:#fff;z-index:9">{esc(p["vertical"])}</div>' if p.get("vertical") else ""
+    bsize = fit(bottom, 920, 160)
+    return f"""<div style="left:0;right:0;top:150px;z-index:2">{outl}</div>
+<div style="left:600px;top:330px;width:420px;height:420px;border-radius:50%;background:{C["glow"]};z-index:3"></div>
+{photo(p, "left:110px;top:420px;width:760px;height:600px;z-index:4;box-shadow:0 30px 70px rgba(0,0,0,.35)", "duo")}
+<div class="cond fit" style="left:60px;right:60px;top:310px;text-align:center;font-size:{fit(word, 960, 200)}px;color:#fff;z-index:6;text-shadow:0 8px 30px rgba(0,0,0,.25)">{t.md(word)}</div>
+<div style="left:60px;top:880px;display:flex;z-index:7">{semis}</div>
+<div style="left:880px;top:250px;display:flex;gap:6px;z-index:7">{hatch}</div>{vert}
+<div class="cond fit" style="left:80px;right:80px;top:985px;font-size:{bsize}px;color:{C["ink"]};z-index:8">{esc(bottom)}</div>
+<div style="left:80px;width:600px;top:{1000 + bsize}px;font-size:26px;line-height:1.4;color:#fff;z-index:8">{esc(p.get("sub", ""))}</div>"""
+
+
+def t_split(p, t, rnd):
+    """Bidang warna kiri + foto miring di kanan: kata kecil miring, judul besar, tombol, info kontak."""
+    g = C["glow"]
+    info = "".join(f'<div style="display:flex;gap:14px;align-items:center;font-size:24px;margin-top:12px;color:{t.mut}"><i style="width:14px;height:14px;border-radius:50%;border:3px solid {g};flex:none"></i>{esc(x)}</div>' for x in p.get("info", []))
+    script_c = g if t.bg == "dark" else ("#fff" if t.bg == "primary" else C["primary"])
+    btn = T("dark") if t.bg != "dark" else T("primary")
+    return f"""{photo(p, "left:470px;right:0;top:0;bottom:0;z-index:2;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)", "none")}
+<div style="left:470px;width:150px;top:0;bottom:0;background:{g};clip-path:polygon(70% 0,74% 0,4% 100%,0 100%);z-index:3"></div>
+<div class="c" style="right:580px;top:320px">
+<div class="head" style="font-size:58px;font-weight:500;font-style:italic;text-transform:lowercase;color:{script_c}">{esc(p.get("script", ""))}</div>
+<div class="cond fit" style="width:420px;font-size:{fit(p["title"], 420, 190)}px;margin-top:4px">{t.md(p["title"])}</div>
+<div style="font-size:28px;line-height:1.42;color:{t.mut};margin-top:28px">{esc(p.get("sub", ""))}</div>
+{cta(btn, p.get("cta"), "40px")}<div style="margin-top:auto">{info}</div></div>"""
+
+
+def blobs(rnd):
+    """Latar promo: gelombang, bola gradasi, konfeti, dan pola titik dari warna brand."""
+    pl, pd = C["primary_light"], C["primary_dark"]
+    waves = "".join(f'<path d="M0 {y} C 270 {y - rnd.randint(80, 160)}, 540 {y + rnd.randint(80, 160)}, 1080 {y - rnd.randint(20, 90)} L1080 1350 L0 1350Z" fill="{c}" opacity="{o}"/>'
+                    for y, c, o in ((380, pl, .45), (820, pd, .5), (1150, pl, .35)))
+    conf = ""
+    for _ in range(9):
+        x, y = rnd.randint(60, 1000), rnd.randint(160, 1250)
+        conf += f'<path d="M{x} {y} q 12 -18 24 0 t 24 0" stroke="{rnd.choice([C["glow"], "#fff"])}" stroke-width="5" fill="none" stroke-linecap="round" transform="rotate({rnd.randint(-60, 60)} {x} {y})"/>'
+    dots = '<rect x="760" y="170" width="200" height="140" fill="url(#d)"/><rect x="60" y="640" width="160" height="120" fill="url(#d)"/>'
+    return (f'<svg style="inset:0;z-index:1" width="1080" height="1350"><defs><pattern id="d" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3.2" fill="#fff" opacity=".55"/></pattern>'
+            f'<radialGradient id="s" cx="35%" cy="30%"><stop offset="0" stop-color="{pl}"/><stop offset="1" stop-color="{pd}"/></radialGradient></defs>'
+            f'{waves}<circle cx="980" cy="1000" r="120" fill="url(#s)"/><circle cx="90" cy="520" r="70" fill="url(#s)"/>{conf}{dots}</svg>')
+
+
+def t_promo(p, t, rnd):
+    """Promo produk: latar gelombang + konfeti, foto produk di lingkaran/kartu, stiker diskon."""
+    circle = p.get("shape", "circle") == "circle"
+    shape = "border-radius:50%;width:600px;height:600px;left:240px;top:430px" if circle else "border-radius:28px;width:640px;height:540px;left:220px;top:440px;transform:rotate(-3deg)"
+    badge = ""
+    if p.get("badge"):
+        badge = (f'<div class="cond" style="left:660px;top:400px;width:250px;height:250px;border-radius:50%;background:{C["glow"]};color:{C["ink"]};display:grid;place-items:center;'
+                 f'text-align:center;font-size:58px;line-height:.9;transform:rotate(12deg);z-index:8;box-shadow:0 18px 40px rgba(0,0,0,.25)"><span>{esc(p["badge"]).replace(chr(10), "<br>")}</span></div>')
+    title = p["title"]
+    return f"""{blobs(rnd)}
+<div style="left:80px;right:80px;top:160px;text-align:center;z-index:5;display:flex;flex-direction:column;align-items:center">{kicker(t, p.get("kicker"))}
+<div class="head" style="margin-top:22px;font-size:{fit(title, 900, 92, .55)}px;line-height:1;color:#fff">{t.md(title)}</div></div>
+{photo(p, shape + ";z-index:6;border:10px solid #fff;box-shadow:0 30px 70px rgba(0,0,0,.3)", "none")}{badge}
+<div style="left:120px;right:120px;top:1075px;text-align:center;z-index:7;display:flex;flex-direction:column;align-items:center">
+<div style="font-size:28px;line-height:1.4;color:#fff">{esc(p.get("sub", ""))}</div>{cta(t, p.get("cta"), "22px").replace('class="cta" style="', 'class="cta" style="align-self:center;')}</div>"""
+
 FITJS = """<script>document.fonts.ready.then(()=>document.querySelectorAll('.fit').forEach(e=>{let s=parseFloat(getComputedStyle(e).fontSize);e.style.whiteSpace='nowrap';while(e.scrollWidth>e.clientWidth+1&&s>24){s-=2;e.style.fontSize=s+'px'}}))</script>"""  # perkecil judul yang masih kepanjangan setelah font dimuat
 
-TEMPLATES = {"foto-berita": t_fotoberita, "ulang": t_ulang, "kertas": t_kertas, "berita": t_berita, "quote": t_quote, "spotlight": t_spotlight,
+TEMPLATES = {"vintage": t_vintage, "agency": t_agency, "pop": t_pop, "split": t_split, "promo": t_promo, "foto-berita": t_fotoberita, "ulang": t_ulang, "kertas": t_kertas, "berita": t_berita, "quote": t_quote, "spotlight": t_spotlight,
              "tebak": t_tebak, "pilih": t_pilih, "daftar": t_daftar, "harga": t_harga, "poin": t_poin, "teks": t_teks}
-DEFAULT_BG = {"foto-berita": "dark", "ulang": "paper", "kertas": "primary", "berita": "dark", "quote": "dark", "spotlight": "paper", "tebak": "primary",
+DEFAULT_BG = {"vintage": "paper", "agency": "dark", "pop": "primary", "split": "primary", "promo": "primary", "foto-berita": "dark", "ulang": "paper", "kertas": "primary", "berita": "dark", "quote": "dark", "spotlight": "paper", "tebak": "primary",
               "pilih": "paper", "daftar": "paper", "harga": "dark", "poin": "paper", "teks": "dark"}
 
 
@@ -420,7 +551,7 @@ def page_html(s, page, label, seed):
     t = T(s.get("bg", DEFAULT_BG[kind]))
     rnd = random.Random(seed)
     body = TEMPLATES[kind](s, t, rnd)
-    foot_fg = "rgba(255,255,255,.85)" if (kind == "spotlight" or (t.bg == "paper" and kind in ("daftar", "poin", "teks") and "<div style=\"inset:0" in body)) else None
+    foot_fg = "rgba(255,255,255,.85)" if (kind in ("spotlight", "vintage", "agency") or (t.bg == "paper" and kind in ("daftar", "poin", "teks") and "<div style=\"inset:0" in body)) else None
     return f'<div class="p" style="background:{t.css};color:{t.fg}">{body}{chrome(t, s.get("label", label), page, foot_fg)}</div>'
 
 

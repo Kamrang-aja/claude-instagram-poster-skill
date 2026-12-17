@@ -1,6 +1,6 @@
 ---
 name: ig-poster
-description: Plan and produce Instagram (and Threads) posts for any business in a bold "editorial poster" style that stays on-brand. Covers the brand profile, research into topics that are current, a monthly calendar with upload times, captions, and the 1080x1350 PNG visuals with a feed-grid preview. Use when the user wants Instagram posts, an IG feed, a content calendar with visuals, "postingan IG", "visual feed", "konten bulan ini", or "tebak-tebakan/kuis" posts, for SITUSKU or any other business.
+description: Plan and produce Instagram (and Threads) posts for any business in a bold "editorial poster" style that stays on-brand. Covers the brand profile, research into topics that are current, a monthly calendar with upload times, captions, and the 1080x1350 PNG visuals with a feed-grid preview. Use when the user wants Instagram posts, an IG feed, a content calendar with visuals, "postingan IG", "visual feed", "konten bulan ini", or "tebak-tebakan/kuis" posts.
 ---
 
 # IG Poster Studio
